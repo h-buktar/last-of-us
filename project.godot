@@ -14,6 +14,10 @@ config/name="last of us"
 run/main_scene="uid://b8l4cjwv3ca8s"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+Global="*uid://eydvsbpypqlp"
+
 [display]
 
 window/stretch/mode="canvas_items"
