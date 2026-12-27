@@ -1,3 +1,179 @@
 [gd_scene format=3 uid="uid://dy6057efp8lf3"]
 
+[ext_resource type="Texture2D" uid="uid://c2deowmgfpk2u" path="res://Assets/kenney_top-down-shooter/PNG/Man Blue/manBlue_stand.png" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://l2kn3voafew2" path="res://Assets/kenney_top-down-shooter/PNG/Man Blue/manBlue_gun.png" id="2_vgqql"]
+[ext_resource type="Texture2D" uid="uid://bkj8gs0e1oim8" path="res://Assets/kenney_top-down-shooter/PNG/Man Blue/manBlue_silencer.png" id="3_fkybt"]
+[ext_resource type="Texture2D" uid="uid://bdohrpdktugu3" path="res://Assets/kenney_top-down-shooter/PNG/Man Blue/manBlue_machine.png" id="4_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://cw5cjx702ywmh" path="res://Assets/kenney_top-down-shooter/PNG/Man Blue/manBlue_hold.png" id="5_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://dsb6crkqneyka" path="res://Assets/kenney_top-down-shooter/PNG/Tiles/tile_241.png" id="6_3smsa"]
+[ext_resource type="AudioStream" uid="uid://bfotiw82fx03i" path="res://Assets/kenney_ui-pack/Sounds/click-a.ogg" id="7_f1ek2"]
+[ext_resource type="AudioStream" uid="uid://dxavqjd2ckujv" path="res://Assets/kenney_ui-pack/Sounds/switch-b.ogg" id="8_tx1dd"]
+[ext_resource type="AudioStream" uid="uid://wmu85d2uvnwt" path="res://Assets/kenney_ui-pack/Sounds/tap-b.ogg" id="9_gymyn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sdhy0"]
+size = Vector2(25.5, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_upi4o"]
+size = Vector2(42, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ke3b4"]
+size = Vector2(33, 57)
+
+[sub_resource type="Animation" id="Animation_pu2lt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ukyrk"]
+resource_name = "hurting"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7dp3o"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h4iuc"]
+_data = {
+&"RESET": SubResource("Animation_pu2lt"),
+&"hurting": SubResource("Animation_ukyrk"),
+&"idle": SubResource("Animation_7dp3o")
+}
+
 [node name="player" type="CharacterBody2D" unique_id=131746110]
+modulate = Color(1, 0, 0, 1)
+
+[node name="shootController" type="Node2D" parent="." unique_id=1201497297]
+
+[node name="body" type="Node2D" parent="." unique_id=299443254]
+
+[node name="idle" type="Sprite2D" parent="body" unique_id=790446648]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_v0iea")
+
+[node name="attackSprites" type="Node2D" parent="body" unique_id=1097278798]
+
+[node name="pistol" type="Sprite2D" parent="body/attackSprites" unique_id=1866347771]
+texture_filter = 1
+position = Vector2(15, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("2_vgqql")
+
+[node name="silencer" type="Sprite2D" parent="body/attackSprites" unique_id=67037322]
+texture_filter = 1
+position = Vector2(21, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("3_fkybt")
+
+[node name="machine" type="Sprite2D" parent="body/attackSprites" unique_id=1292490704]
+texture_filter = 1
+position = Vector2(17, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("4_x3wgy")
+
+[node name="knife" type="Sprite2D" parent="body" unique_id=850908685]
+visible = false
+texture_filter = 1
+position = Vector2(2, 2)
+scale = Vector2(2, 2)
+texture = ExtResource("5_x3wgy")
+
+[node name="Sprite2D" type="Sprite2D" parent="body/knife" unique_id=965098458]
+show_behind_parent = true
+position = Vector2(23.999998, -8.499999)
+rotation = 1.3083624
+texture = ExtResource("6_3smsa")
+
+[node name="Sprite2D2" type="Sprite2D" parent="body/knife" unique_id=1357234812]
+show_behind_parent = true
+position = Vector2(24, 9)
+rotation = 1.7368276
+texture = ExtResource("6_3smsa")
+flip_h = true
+
+[node name="Area2D" type="Area2D" parent="body/knife" unique_id=1543307116 groups=["knife"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="body/knife/Area2D" unique_id=231500592]
+position = Vector2(26.25, -1)
+shape = SubResource("RectangleShape2D_sdhy0")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1663083052]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1206662554]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_upi4o")
+
+[node name="aim" type="Node2D" parent="." unique_id=43091778]
+position = Vector2(102, 0)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1905128684]
+position_smoothing_enabled = true
+
+[node name="TimerKnifeAttack" type="Timer" parent="." unique_id=1883633538]
+
+[node name="TimerReload" type="Timer" parent="." unique_id=839798011]
+
+[node name="TimerHurting" type="Timer" parent="." unique_id=744064549]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=497797111]
+position = Vector2(-1.5, -1.5)
+shape = SubResource("RectangleShape2D_ke3b4")
+
+[node name="sounds" type="Node2D" parent="." unique_id=2147405565]
+
+[node name="shoot" type="AudioStreamPlayer" parent="sounds" unique_id=1797203264]
+stream = ExtResource("7_f1ek2")
+
+[node name="knife" type="AudioStreamPlayer" parent="sounds" unique_id=1310011707]
+stream = ExtResource("8_tx1dd")
+
+[node name="hurt" type="AudioStreamPlayer" parent="sounds" unique_id=1312918059]
+stream = ExtResource("9_gymyn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=720243836]
+libraries/ = SubResource("AnimationLibrary_h4iuc")
