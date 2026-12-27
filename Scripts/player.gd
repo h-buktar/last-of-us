@@ -113,4 +113,18 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 
 func _on_timer_hurting_timeout() -> void:
-	pass # Replace with function body.
+	if Global.GAME_OVER == true:
+		return
+		
+	is_invunnerable = false
+	hurting_anim.play("idle")
+	
+	var overlapping_areas = hit_box_area.get_overlapping_areas()
+	
+	for area in overlapping_areas:
+		if area.is_in_group("zombie"):
+			if camera_shaker:
+				camera_shaker.start_shake(8.0,0.2)
+				take_damage(ZOMBIE_DAMAGE)
+				return
+	
