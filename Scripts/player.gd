@@ -100,15 +100,17 @@ func take_damage(damge:int) ->void:
 
 
 
-
-
-
-
-
-
-
-	
-
-
 func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.is_in_group("zombie") and not is_invunnerable and Global.GAME_OVER == false:
+		if camera_shaker:
+			camera_shaker.start_shake(8.0, 0.2)
+		if Global.PLAYER_HEALTH <= 0:
+			Global.GAME_OVER = true
+			return
+		take_damage(ZOMBIE_DAMAGE)
+		
+
+
+
+func _on_timer_hurting_timeout() -> void:
 	pass # Replace with function body.
