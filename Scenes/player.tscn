@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cw5cjx702ywmh" path="res://Assets/kenney_top-down-shooter/PNG/Man Blue/manBlue_hold.png" id="5_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://dsb6crkqneyka" path="res://Assets/kenney_top-down-shooter/PNG/Tiles/tile_241.png" id="6_3smsa"]
 [ext_resource type="AudioStream" uid="uid://bfotiw82fx03i" path="res://Assets/kenney_ui-pack/Sounds/click-a.ogg" id="7_f1ek2"]
+[ext_resource type="Script" uid="uid://bg3jha4eyltc1" path="res://Scripts/camera_2d.gd" id="8_gymyn"]
 [ext_resource type="AudioStream" uid="uid://dxavqjd2ckujv" path="res://Assets/kenney_ui-pack/Sounds/switch-b.ogg" id="8_tx1dd"]
 [ext_resource type="AudioStream" uid="uid://wmu85d2uvnwt" path="res://Assets/kenney_ui-pack/Sounds/tap-b.ogg" id="9_gymyn"]
 
@@ -155,6 +156,7 @@ position = Vector2(102, 0)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1905128684]
 position_smoothing_enabled = true
+script = ExtResource("8_gymyn")
 
 [node name="TimerKnifeAttack" type="Timer" parent="." unique_id=1883633538]
 

@@ -1,11 +1,32 @@
 extends Camera2D
 
+@export var INTENSITY_MULTIPLAYER: float = 1.0
+var shake_magnitude: float = 0.0
+var shake_duration: float = 0.0
+var shake_current_time: float = 0.0
+var orignal_offset: Vector2 = Vector2.ZERO
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func start_shake(magnitude: float, duration: float) -> void:
+	if shake_current_time <= 0.0 or magnitude > shake_magnitude:
+		shake_magnitude = magnitude * INTENSITY_MULTIPLAYER
+		shake_duration = duration
+		shake_current_time = duration
+		orignal_offset = self.offset
+		
+func _process(delta):
+	if shake_current_time > 0:
+		shake_current_time -= delta
+		
+		var current_magnitude = shake_magnitude * (shake_current_time / shake_duration)
+		var shake_offset = Vector2(
+			randf_range(-current_magnitude, current_magnitude),
+			randf_range(-current_magnitude, current_magnitude)
+		)
+		
+		
+		self.offset = orignal_offset + shake_offset
+		if shake_current_time <= 0:
+			self.offset = orignal_offset
+			shake_magnitude = 0.0
