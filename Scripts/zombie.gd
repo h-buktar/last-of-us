@@ -59,41 +59,18 @@ func _physics_process(delta):
 	
 	
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	pass # Replace with function body.
+	if area.is_in_group("bullet") or area.is_in_group("knife"):
+		HEALTH -= 1
+		Global.MONEY += 1
+		if area.is_in_group("bullet"):
+			area.get_parent().queue_free()
+			animation_player.play("hurting")
+			if HEALTH <0:
+				Global.MONEY += 100
+				Global.dead_zoms += 1
+				queue_free()
+				
