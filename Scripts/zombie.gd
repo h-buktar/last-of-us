@@ -1,25 +1,99 @@
 extends CharacterBody2D
 
+@onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+const SPEED = 150.0
+const ACCELERATION = 0.0
+const MOVEMENT_THRESHOLD = 5.0
+var velocity_smoothed: Vector2 = Vector2.ZERO
+var player_node: Node2D = null
+
+const STOP_DISTANCE = 30.0
+const PATH_UPDATE_INTERVAL = 0.1
+var path_update_timer: float = 0.0
+var HEALTH: int = Global.zom_health
+
+func _ready():
+	await get_tree().create_timer(0.1).timeout
+	var player = get_tree().get_nodes_in_group("player")
+	if not player.is_empty():
+		player_node = player[0]
+		navigation_agent.target_position = player_node.global_position
+		
+		
+		
+func _physics_process(delta):
+	if not is_instance_valid(player_node):
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+	
+	var distance_to_player = global_position.distance_to(player_node.global_position)
+	if distance_to_player < STOP_DISTANCE:
+		var zero_velocity = Vector2.ZERO
+		velocity_smoothed = velocity_smoothed.lerp(zero_velocity, ACCELERATION * delta)
+		velocity = velocity_smoothed
+		move_and_slide()
+		return
+	
+	path_update_timer += delta
+	if path_update_timer > PATH_UPDATE_INTERVAL:
+		navigation_agent.target_position = player_node.global_position
+		path_update_timer = 0.0
+	
+	var next_path_point: Vector2 = navigation_agent.get_next_path_position()
+	var direction: Vector2 = global_position.direction_to(next_path_point).normalized()
+	var desired_velocity: Vector2 = direction * SPEED
+	
+	velocity_smoothed = velocity_smoothed.lerp(desired_velocity, ACCELERATION * delta)
+	velocity = velocity_smoothed
+	move_and_slide
+	
+	if velocity.length() > MOVEMENT_THRESHOLD:
+		self.rotation = velocity.angle()
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 
 
-func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-
-	move_and_slide()
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	pass # Replace with function body.
