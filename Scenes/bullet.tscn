@@ -13,7 +13,7 @@ offset_right = 375.0
 offset_bottom = 83.0
 color = Color(1, 1, 0.09803922, 1)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=323742763]
+[node name="Area2D" type="Area2D" parent="." unique_id=323742763 groups=["bullet"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1803192858]
 position = Vector2(188, 42)

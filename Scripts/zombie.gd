@@ -5,7 +5,7 @@ extends CharacterBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 const SPEED = 150.0
-const ACCELERATION = 0.0
+const ACCELERATION = 8.0
 const MOVEMENT_THRESHOLD = 5.0
 var velocity_smoothed: Vector2 = Vector2.ZERO
 var player_node: Node2D = null

@@ -63,6 +63,9 @@ _data = {
 }
 
 [node name="zombie" type="CharacterBody2D" unique_id=304040116]
+collision_layer = 2
+collision_mask = 2
+motion_mode = 1
 script = ExtResource("1_n70j1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2051237969]
@@ -86,5 +89,7 @@ debug_color = Color(0.9647059, 0, 0, 0.41960785)
 libraries/ = SubResource("AnimationLibrary_w2xga")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1700426847]
+path_postprocessing = 1
+debug_enabled = true
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dbl8gwqtfvppb" path="res://Assets/kenney_ui-pack/PNG/Red/Default/button_rectangle_depth_border.png" id="2_8gbba"]
 [ext_resource type="Texture2D" uid="uid://xgq0dpctaloi" path="res://Assets/kenney_top-down-shooter/PNG/Zombie 1/zoimbie1_hold.png" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://dy6057efp8lf3" path="res://Scenes/player.tscn" id="2_kry3j"]
+[ext_resource type="PackedScene" uid="uid://by4pny26sfw1d" path="res://Scenes/zombie.tscn" id="3_21xkr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kry3j"]
 texture = ExtResource("1_jjvhh")
@@ -2106,6 +2107,10 @@ tile_set = SubResource("TileSet_6bp64")
 
 [node name="player" parent="gameWorld" unique_id=131746110 instance=ExtResource("2_kry3j")]
 position = Vector2(41523, 53634)
+
+[node name="zombie" parent="gameWorld" unique_id=304040116 instance=ExtResource("3_21xkr")]
+position = Vector2(35197, 53770)
+scale = Vector2(5, 5)
 
 [node name="UI" type="Node2D" parent="." unique_id=535266734]
 

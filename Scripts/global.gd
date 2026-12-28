@@ -25,7 +25,7 @@ var BULLET_SPEED: float = 1400.0
 
 var unlocked_areas = ["bottom"]
 var wave = 1
-var zom_health = 0
+var zom_health = 3
 var dead_zoms = 0
 
 

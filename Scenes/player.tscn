@@ -169,6 +169,7 @@ script = ExtResource("8_gymyn")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=497797111]
 position = Vector2(-1.5, -1.5)
 shape = SubResource("RectangleShape2D_ke3b4")
+disabled = true
 
 [node name="sounds" type="Node2D" parent="." unique_id=2147405565]
 
