@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: float = 3000.0
+@export var speed: float = 6000.0
 @onready var idle_sprite = $body/idle
 @onready var attack_sprites = $body/attackSprites
 @onready var knife_sprite = $body/knife

@@ -2109,7 +2109,7 @@ tile_set = SubResource("TileSet_6bp64")
 position = Vector2(41523, 53634)
 
 [node name="zombie" parent="gameWorld" unique_id=304040116 instance=ExtResource("3_21xkr")]
-position = Vector2(35197, 53770)
+position = Vector2(36079, 53494.004)
 scale = Vector2(5, 5)
 
 [node name="UI" type="Node2D" parent="." unique_id=535266734]

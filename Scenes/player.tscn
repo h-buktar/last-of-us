@@ -140,6 +140,7 @@ flip_h = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="body/knife/Area2D" unique_id=231500592]
 position = Vector2(26.25, -1)
 shape = SubResource("RectangleShape2D_sdhy0")
+disabled = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1663083052]
 
@@ -169,7 +170,6 @@ script = ExtResource("8_gymyn")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=497797111]
 position = Vector2(-1.5, -1.5)
 shape = SubResource("RectangleShape2D_ke3b4")
-disabled = true
 
 [node name="sounds" type="Node2D" parent="." unique_id=2147405565]
 

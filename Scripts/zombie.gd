@@ -4,8 +4,8 @@ extends CharacterBody2D
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-const SPEED = 150.0
-const ACCELERATION = 8.0
+const SPEED = 4000.0
+const ACCELERATION = 800.0
 const MOVEMENT_THRESHOLD = 5.0
 var velocity_smoothed: Vector2 = Vector2.ZERO
 var player_node: Node2D = null
@@ -16,8 +16,10 @@ var path_update_timer: float = 0.0
 var HEALTH: int = Global.zom_health
 
 func _ready():
+	print("ZOMBIE SPAWNED")
 	await get_tree().create_timer(0.1).timeout
 	var player = get_tree().get_nodes_in_group("player")
+	print("Player found: ", player.size())
 	if not player.is_empty():
 		player_node = player[0]
 		navigation_agent.target_position = player_node.global_position
@@ -25,6 +27,7 @@ func _ready():
 		
 		
 func _physics_process(delta):
+	print("Zombie position: ", global_position)
 	if not is_instance_valid(player_node):
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -44,12 +47,16 @@ func _physics_process(delta):
 		path_update_timer = 0.0
 	
 	var next_path_point: Vector2 = navigation_agent.get_next_path_position()
+	if not next_path_point.is_finite():
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
 	var direction: Vector2 = global_position.direction_to(next_path_point).normalized()
 	var desired_velocity: Vector2 = direction * SPEED
 	
-	velocity_smoothed = velocity_smoothed.lerp(desired_velocity, ACCELERATION * delta)
+	velocity_smoothed = velocity_smoothed.move_toward(desired_velocity, ACCELERATION * delta)
 	velocity = velocity_smoothed
-	move_and_slide
+	move_and_slide()
 	
 	if velocity.length() > MOVEMENT_THRESHOLD:
 		self.rotation = velocity.angle()
@@ -65,12 +72,14 @@ func _physics_process(delta):
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("bullet") or area.is_in_group("knife"):
 		HEALTH -= 1
+		print("Zombie health: ", HEALTH)
 		Global.MONEY += 1
 		if area.is_in_group("bullet"):
 			area.get_parent().queue_free()
 			animation_player.play("hurting")
-			if HEALTH <0:
+			if HEALTH <= 0:
 				Global.MONEY += 100
 				Global.dead_zoms += 1
+				print("ZOMBIE DELETED - HEALTH: ", HEALTH)
 				queue_free()
 				
