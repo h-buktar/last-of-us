@@ -88,6 +88,7 @@ _data = {
 
 [node name="player" type="CharacterBody2D" unique_id=131746110]
 modulate = Color(1, 0, 0, 1)
+scale = Vector2(5, 5)
 script = ExtResource("1_tx1dd")
 
 [node name="shootController" type="Node2D" parent="." unique_id=1201497297]
@@ -104,26 +105,26 @@ texture = ExtResource("1_v0iea")
 [node name="pistol" type="Sprite2D" parent="body/attackSprites" unique_id=1866347771]
 texture_filter = 1
 position = Vector2(15, 0)
-scale = Vector2(2, 2)
+scale = Vector2(5, 5)
 texture = ExtResource("2_vgqql")
 
 [node name="silencer" type="Sprite2D" parent="body/attackSprites" unique_id=67037322]
 texture_filter = 1
 position = Vector2(21, 0)
-scale = Vector2(2, 2)
+scale = Vector2(5, 5)
 texture = ExtResource("3_fkybt")
 
 [node name="machine" type="Sprite2D" parent="body/attackSprites" unique_id=1292490704]
 texture_filter = 1
 position = Vector2(17, 0)
-scale = Vector2(2, 2)
+scale = Vector2(5, 5)
 texture = ExtResource("4_x3wgy")
 
 [node name="knife" type="Sprite2D" parent="body" unique_id=850908685]
 visible = false
 texture_filter = 1
 position = Vector2(2, 2)
-scale = Vector2(2, 2)
+scale = Vector2(5, 5)
 texture = ExtResource("5_x3wgy")
 
 [node name="Sprite2D" type="Sprite2D" parent="body/knife" unique_id=965098458]
@@ -155,6 +156,10 @@ shape = SubResource("RectangleShape2D_upi4o")
 position = Vector2(102, 0)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1905128684]
+position_smoothing_enabled = true
+script = ExtResource("8_gymyn")
+
+[node name="Camera2D2" type="Camera2D" parent="." unique_id=1701462439]
 position_smoothing_enabled = true
 script = ExtResource("8_gymyn")
 
