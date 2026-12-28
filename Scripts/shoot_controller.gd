@@ -134,4 +134,26 @@ func _on_timer_reload_timeout() -> void:
 
 
 func _on_timer_knife_attack_timeout() -> void:
-	pass # Replace with function body.
+	if is_knife_attacking:
+		is_knife_attacking = false
+		is_knife_on_cooldown = true
+		knife_area.disabled = true
+		knife_attack_timer.wait_time = KNIFE_COOLDOWN_TIME
+		knife_attack_timer.start()
+		
+		if Input.is_action_pressed("left_click"):
+			ignore_next_shot_press = true
+		can_fire = true
+	elif is_knife_on_cooldown:
+		is_knife_on_cooldown = false
+	
+	
+	
+	
+	
+	
+	
+	
+
+
+	
