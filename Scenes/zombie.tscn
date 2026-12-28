@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://by4pny26sfw1d"]
+
+[ext_resource type="Texture2D" uid="uid://xgq0dpctaloi" path="res://Assets/kenney_top-down-shooter/PNG/Zombie 1/zoimbie1_hold.png" id="1_h3kin"]
+
+[node name="zombie" type="CharacterBody2D" unique_id=304040116]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2051237969]
+texture = ExtResource("1_h3kin")
