@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://o6n57sslxplo" path="res://Scripts/player.gd" id="1_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://c2deowmgfpk2u" path="res://Assets/kenney_top-down-shooter/PNG/Man Blue/manBlue_stand.png" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://by2etsmyv7eya" path="res://Scripts/shoot_controller.gd" id="2_pu2lt"]
 [ext_resource type="Texture2D" uid="uid://l2kn3voafew2" path="res://Assets/kenney_top-down-shooter/PNG/Man Blue/manBlue_gun.png" id="2_vgqql"]
 [ext_resource type="Texture2D" uid="uid://bkj8gs0e1oim8" path="res://Assets/kenney_top-down-shooter/PNG/Man Blue/manBlue_silencer.png" id="3_fkybt"]
 [ext_resource type="Texture2D" uid="uid://bdohrpdktugu3" path="res://Assets/kenney_top-down-shooter/PNG/Man Blue/manBlue_machine.png" id="4_x3wgy"]
@@ -81,6 +82,7 @@ scale = Vector2(5, 5)
 script = ExtResource("1_tx1dd")
 
 [node name="shootController" type="Node2D" parent="." unique_id=1201497297]
+script = ExtResource("2_pu2lt")
 
 [node name="body" type="Node2D" parent="." unique_id=299443254]
 
@@ -182,4 +184,5 @@ libraries/ = SubResource("AnimationLibrary_h4iuc")
 autoplay = &"idle"
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="TimerReload" to="shootController" method="_on_timer_reload_timeout"]
 [connection signal="timeout" from="TimerHurting" to="." method="_on_timer_hurting_timeout"]
