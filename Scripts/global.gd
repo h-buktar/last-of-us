@@ -6,7 +6,7 @@ const AMMO_RESERVE = 3
 var SHOT_DELAY = 0.3
 
 
-var GAME_ON = false
+var GAME_ON = true
 var GAME_OVER = false
 var MONEY = 500
 var PLAYER_HEALTH = 90.0
