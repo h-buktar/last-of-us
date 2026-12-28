@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://qlpkifd3lr8w"]
 
+[ext_resource type="Script" uid="uid://dwqcsglatlfk6" path="res://Scripts/barrier.gd" id="1_l540a"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_upi4o"]
 bg_color = Color(0, 0, 0, 1)
 
@@ -16,6 +18,7 @@ size = Vector2(64, 10)
 size = Vector2(47, 109)
 
 [node name="barrierV" type="Node2D" unique_id=670954425]
+script = ExtResource("1_l540a")
 
 [node name="bg" type="Node2D" parent="." unique_id=906077455]
 
@@ -91,3 +94,7 @@ position = Vector2(31.5, -0.5)
 shape = SubResource("RectangleShape2D_ke3b4")
 
 [node name="TimerFixing" type="Timer" parent="." unique_id=1415451897]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="timeout" from="TimerFixing" to="." method="_on_timer_fixing_timeout"]
