@@ -2,7 +2,85 @@
 
 [ext_resource type="Texture2D" uid="uid://xgq0dpctaloi" path="res://Assets/kenney_top-down-shooter/PNG/Zombie 1/zoimbie1_hold.png" id="1_h3kin"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_upi4o"]
+size = Vector2(78, 132)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3kin"]
+size = Vector2(148, 183)
+
+[sub_resource type="Animation" id="Animation_n70j1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_iyl7r"]
+resource_name = "hurting"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vy0uf"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w2xga"]
+_data = {
+&"RESET": SubResource("Animation_n70j1"),
+&"hurting": SubResource("Animation_iyl7r"),
+&"idle": SubResource("Animation_vy0uf")
+}
+
 [node name="zombie" type="CharacterBody2D" unique_id=304040116]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2051237969]
+texture_filter = 1
+scale = Vector2(4, 4)
 texture = ExtResource("1_h3kin")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1921918538]
+position = Vector2(-9, 3)
+shape = SubResource("RectangleShape2D_upi4o")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=631929497 groups=["zombie"]]
+position = Vector2(-6, 5)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=403052730]
+position = Vector2(8, -1)
+shape = SubResource("RectangleShape2D_h3kin")
+debug_color = Color(0.9647059, 0, 0, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=128944255]
+libraries/ = SubResource("AnimationLibrary_w2xga")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1700426847]
