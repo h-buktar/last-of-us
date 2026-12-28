@@ -70,8 +70,6 @@ shape = SubResource("RectangleShape2D_upi4o")
 [node name="collisions" type="Node2D" parent="." unique_id=1076018990]
 
 [node name="StaticBody2DCorners" type="StaticBody2D" parent="collisions" unique_id=1870232821]
-collision_layer = 3
-collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2DCorners" unique_id=1770860452]
 position = Vector2(32, -59)
@@ -96,7 +94,6 @@ position = Vector2(31.5, -0.5)
 shape = SubResource("RectangleShape2D_ke3b4")
 
 [node name="TimerFixing" type="Timer" parent="." unique_id=1415451897]
-wait_time = 1.5
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

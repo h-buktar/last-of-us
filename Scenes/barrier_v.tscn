@@ -68,8 +68,6 @@ shape = SubResource("RectangleShape2D_upi4o")
 [node name="collisions" type="Node2D" parent="." unique_id=1076018990]
 
 [node name="StaticBody2DCorners" type="StaticBody2D" parent="collisions" unique_id=1870232821]
-collision_layer = 3
-collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2DCorners" unique_id=1770860452]
 position = Vector2(32, -59)
