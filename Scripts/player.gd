@@ -37,7 +37,7 @@ func _physics_process(delta):
 	velocity = input_vector * speed
 	move_and_slide()
 	
-	#shoot_controller.process_controller(delta)
+	shoot_controller.process_controller(delta)
 	handle_sprite_state()
 	
 func rotate_towards_mouse() -> void:
@@ -57,7 +57,7 @@ func get_input_vector() -> Vector2:
 
 
 func handle_sprite_state():
-	var is_knife_attacking = false #shoot_controller.is_knife_attacking
+	var is_knife_attacking = shoot_controller.is_knife_attacking
 	
 	var is_reloading = !reload_timer.is_stopped()
 	var is_shooting = Input.is_action_pressed("left_click")
@@ -124,7 +124,7 @@ func _on_timer_hurting_timeout() -> void:
 	for area in overlapping_areas:
 		if area.is_in_group("zombie"):
 			if camera_shaker:
-				camera_shaker.start_shake(8.0,0.2)
+				camera_shaker.start_shake(10.0,0.1)
 				take_damage(ZOMBIE_DAMAGE)
 				return
 	
