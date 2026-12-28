@@ -2121,7 +2121,7 @@ offset_bottom = 203.0
 color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
 [node name="player" parent="gameWorld" unique_id=131746110 instance=ExtResource("2_kry3j")]
-position = Vector2(45312, 52992)
+position = Vector2(41523, 53634)
 
 [node name="UI" type="Node2D" parent="." unique_id=535266734]
 

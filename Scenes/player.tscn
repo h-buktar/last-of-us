@@ -97,7 +97,7 @@ script = ExtResource("1_tx1dd")
 
 [node name="idle" type="Sprite2D" parent="body" unique_id=790446648]
 texture_filter = 1
-scale = Vector2(2, 2)
+scale = Vector2(5, 5)
 texture = ExtResource("1_v0iea")
 
 [node name="attackSprites" type="Node2D" parent="body" unique_id=1097278798]
@@ -156,10 +156,12 @@ shape = SubResource("RectangleShape2D_upi4o")
 position = Vector2(102, 0)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1905128684]
+zoom = Vector2(0.07, 0.07)
 position_smoothing_enabled = true
 script = ExtResource("8_gymyn")
 
 [node name="Camera2D2" type="Camera2D" parent="." unique_id=1701462439]
+zoom = Vector2(0.07, 0.07)
 position_smoothing_enabled = true
 script = ExtResource("8_gymyn")
 
