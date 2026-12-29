@@ -4,8 +4,8 @@ extends CharacterBody2D
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-const SPEED = 4000.0
-const ACCELERATION = 800.0
+const SPEED = 130.0
+const ACCELERATION = 80.0
 const MOVEMENT_THRESHOLD = 5.0
 var velocity_smoothed: Vector2 = Vector2.ZERO
 var player_node: Node2D = null
@@ -47,14 +47,11 @@ func _physics_process(delta):
 		path_update_timer = 0.0
 	
 	var next_path_point: Vector2 = navigation_agent.get_next_path_position()
-	if not next_path_point.is_finite():
-		velocity = Vector2.ZERO
-		move_and_slide()
-		return
 	var direction: Vector2 = global_position.direction_to(next_path_point).normalized()
 	var desired_velocity: Vector2 = direction * SPEED
 	
-	velocity_smoothed = velocity_smoothed.move_toward(desired_velocity, ACCELERATION * delta)
+	
+	velocity_smoothed = velocity_smoothed.lerp(desired_velocity, ACCELERATION * delta)
 	velocity = velocity_smoothed
 	move_and_slide()
 	

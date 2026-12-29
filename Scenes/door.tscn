@@ -14,19 +14,19 @@ tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_fahql")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_upi4o"]
-size = Vector2(61, 107)
+size = Vector2(23.125, 103.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sdhy0"]
-size = Vector2(64, 10)
+size = Vector2(56.25, 9)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ke3b4"]
 size = Vector2(47, 109)
 
 [sub_resource type="LabelSettings" id="LabelSettings_upi4o"]
-font_size = 70
+font_size = 60
 
 [sub_resource type="LabelSettings" id="LabelSettings_sdhy0"]
-font_size = 45
+font_size = 40
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ke3b4"]
@@ -37,16 +37,16 @@ script = ExtResource("1_fahql")
 
 [node name="bg" type="Node2D" parent="." unique_id=906077455]
 
-[node name="TileMapLayer" type="TileMapLayer" parent="bg" unique_id=560861668]
+[node name="TileMapLayer" type="TileMapLayer" parent="bg" unique_id=66187296]
 tile_map_data = PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 4, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 3, 0, 0, 0)
 tile_set = SubResource("TileSet_upi4o")
 
-[node name="ColorRect3" type="ColorRect" parent="bg" unique_id=1702143221]
-offset_left = -10.0
-offset_top = -12.0
-offset_right = 72.0
-offset_bottom = 10.0
-color = Color(1, 1, 0.023529412, 1)
+[node name="ColorRect3" type="ColorRect" parent="bg" unique_id=1503758299]
+offset_left = 4.0
+offset_top = -5.0
+offset_right = 59.0
+offset_bottom = 12.0
+color = Color(1, 1, 0.007843138, 1)
 
 [node name="boards" type="ColorRect" parent="bg" unique_id=2096679518]
 offset_left = 38.0
@@ -60,30 +60,31 @@ layout_mode = 0
 offset_left = -29.0
 offset_right = 17.0
 offset_bottom = 127.0
-color = Color(0.73333335, 0.08627451, 0.007843138, 1)
+color = Color(0.8819764, 0.31861982, 0, 1)
 
 [node name="ColorRect" type="ColorRect" parent="bg" unique_id=2066462817]
 offset_top = -64.0
-offset_right = 64.0
-offset_bottom = -54.0
-color = Color(0.5387457, 0.32712072, 0.32222795, 1)
+offset_right = 61.0
+offset_bottom = -55.0
+color = Color(0.73333335, 0.08627451, 0.007843138, 1)
 
 [node name="ColorRect2" type="ColorRect" parent="bg" unique_id=1653806092]
+offset_left = 4.0
 offset_top = 54.0
-offset_right = 64.0
-offset_bottom = 64.0
+offset_right = 58.0
+offset_bottom = 62.0
 color = Color(0.73333335, 0.08627451, 0.007843138, 1)
 
 [node name="Area2DR" type="Area2D" parent="." unique_id=564642634]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2DR" unique_id=1972471217]
-position = Vector2(61.5, -0.5)
+position = Vector2(50.875, -0.5)
 shape = SubResource("RectangleShape2D_upi4o")
 
-[node name="Area2DL" type="Area2D" parent="." unique_id=2022738416]
+[node name="Area2DL" type="Area2D" parent="." unique_id=1868114481]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2DL" unique_id=2005005974]
-position = Vector2(1, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2DL" unique_id=1228241595]
+position = Vector2(11.5625, -2.75)
 shape = SubResource("RectangleShape2D_upi4o")
 
 [node name="collisions" type="Node2D" parent="." unique_id=1076018990]
@@ -91,11 +92,11 @@ shape = SubResource("RectangleShape2D_upi4o")
 [node name="StaticBody2DCorners" type="StaticBody2D" parent="collisions" unique_id=1870232821]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2DCorners" unique_id=1770860452]
-position = Vector2(32, -59)
+position = Vector2(30.5, -58.5)
 shape = SubResource("RectangleShape2D_sdhy0")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="collisions/StaticBody2DCorners" unique_id=17526505]
-position = Vector2(32, 59)
+position = Vector2(30.125, 57.5)
 shape = SubResource("RectangleShape2D_sdhy0")
 
 [node name="StaticBody2DWall" type="StaticBody2D" parent="collisions" unique_id=95051974 groups=["entry"]]
@@ -112,83 +113,77 @@ collision_mask = 2
 position = Vector2(31.5, -0.5)
 shape = SubResource("RectangleShape2D_ke3b4")
 
-[node name="CanvasLayerR" type="CanvasLayer" parent="." unique_id=134396379]
+[node name="CanvasLayerR" type="CanvasLayer" parent="." unique_id=1027143369]
 visible = false
 
-[node name="Label" type="Label" parent="CanvasLayerR" unique_id=1999307556]
-offset_right = 1152.0
-offset_bottom = 291.0
-text = "Unlock  door ?"
+[node name="Label" type="Label" parent="CanvasLayerR" unique_id=1896682140]
+offset_right = 1135.0
+offset_bottom = 212.0
+text = "Unlock door ?"
 label_settings = SubResource("LabelSettings_upi4o")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayerR" unique_id=648908316]
-offset_left = 424.0
-offset_top = 314.0
-offset_right = 726.0
-offset_bottom = 439.0
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayerR" unique_id=1978194220]
+offset_left = 446.0
+offset_top = 251.0
+offset_right = 679.0
+offset_bottom = 342.0
 texture = ExtResource("1_w6aom")
 patch_margin_left = 5
 patch_margin_top = 5
 patch_margin_right = 5
-patch_margin_bottom = 5
 
-[node name="Label" type="Label" parent="CanvasLayerR/NinePatchRect" unique_id=2007182458]
+[node name="Label" type="Label" parent="CanvasLayerR/NinePatchRect" unique_id=591443737]
 layout_mode = 0
-offset_right = 296.0
-offset_bottom = 120.0
+offset_right = 230.0
+offset_bottom = 87.0
 text = "1000"
 label_settings = SubResource("LabelSettings_sdhy0")
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_trim_flags = 128
 
-[node name="ButtonBuyR" type="Button" parent="CanvasLayerR/NinePatchRect" unique_id=1424570733]
+[node name="ButtonBuyR" type="Button" parent="CanvasLayerR/NinePatchRect" unique_id=1771996905]
 layout_mode = 0
-offset_top = -1.0
-offset_right = 300.0
-offset_bottom = 123.0
+offset_right = 233.0
+offset_bottom = 86.0
 theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_ke3b4")
 
-[node name="CanvasLayerL" type="CanvasLayer" parent="." unique_id=1353478617]
+[node name="CanvasLayerL" type="CanvasLayer" parent="." unique_id=2094963814]
 visible = false
 
-[node name="Label" type="Label" parent="CanvasLayerL" unique_id=82195872]
-offset_right = 1152.0
-offset_bottom = 291.0
-text = "Unlock  door ?"
+[node name="Label" type="Label" parent="CanvasLayerL" unique_id=456406033]
+offset_right = 1135.0
+offset_bottom = 212.0
+text = "Unlock door ?"
 label_settings = SubResource("LabelSettings_upi4o")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayerL" unique_id=436499743]
-offset_left = 424.0
-offset_top = 314.0
-offset_right = 726.0
-offset_bottom = 439.0
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayerL" unique_id=673788161]
+offset_left = 446.0
+offset_top = 251.0
+offset_right = 679.0
+offset_bottom = 342.0
 texture = ExtResource("1_w6aom")
 patch_margin_left = 5
 patch_margin_top = 5
 patch_margin_right = 5
-patch_margin_bottom = 5
 
-[node name="Label" type="Label" parent="CanvasLayerL/NinePatchRect" unique_id=307335117]
+[node name="Label" type="Label" parent="CanvasLayerL/NinePatchRect" unique_id=69280181]
 layout_mode = 0
-offset_right = 296.0
-offset_bottom = 120.0
+offset_right = 230.0
+offset_bottom = 87.0
 text = "1000"
 label_settings = SubResource("LabelSettings_sdhy0")
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_trim_flags = 128
 
-[node name="ButtonBuyL" type="Button" parent="CanvasLayerL/NinePatchRect" unique_id=1869537474]
+[node name="ButtonBuyL" type="Button" parent="CanvasLayerL/NinePatchRect" unique_id=721670327]
 layout_mode = 0
-offset_top = -1.0
-offset_right = 300.0
-offset_bottom = 123.0
+offset_right = 233.0
+offset_bottom = 86.0
 theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_ke3b4")
 

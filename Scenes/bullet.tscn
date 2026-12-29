@@ -3,20 +3,20 @@
 [ext_resource type="Script" uid="uid://brwyky6fx1ori" path="res://Scripts/bullet.gd" id="1_xjght"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_upi4o"]
-size = Vector2(376, 84)
+size = Vector2(88, 15)
 
 [node name="bullet" type="RigidBody2D" unique_id=150710735]
 script = ExtResource("1_xjght")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=31268865]
-offset_right = 375.0
-offset_bottom = 83.0
+offset_right = 88.0
+offset_bottom = 14.0
 color = Color(1, 1, 0.09803922, 1)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=323742763 groups=["bullet"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1803192858]
-position = Vector2(188, 42)
+position = Vector2(44, 7.5)
 shape = SubResource("RectangleShape2D_upi4o")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

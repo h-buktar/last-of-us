@@ -2,22 +2,22 @@
 
 [ext_resource type="Texture2D" uid="uid://b0donsyividmu" path="res://Assets/kenney_top-down-shooter/Tilesheet/tilesheet_complete.png" id="1_x40bl"]
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_x7nlk"]
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_x40bl"]
 vertices = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)])
 agent_radius = 0.0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f41b8"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x7nlk"]
 texture = ExtResource("1_x40bl")
 texture_region_size = Vector2i(64, 64)
 4:3/0 = 0
-4:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7nlk")
+4:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x40bl")
 
 [sub_resource type="TileSet" id="TileSet_upi4o"]
 tile_size = Vector2i(64, 64)
 navigation_layer_0/layers = 1
-sources/0 = SubResource("TileSetAtlasSource_f41b8")
+sources/0 = SubResource("TileSetAtlasSource_x7nlk")
 
-[node name="navTile" type="TileMapLayer" unique_id=1238939947]
+[node name="navTile" type="TileMapLayer" unique_id=1020085295]
 tile_set = SubResource("TileSet_upi4o")
