@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cx8pxtwgml6oo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_upi4o"]
+size = Vector2(61, 107)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sdhy0"]
+size = Vector2(64, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ke3b4"]
+size = Vector2(47, 109)
+
+[node name="barrierV" type="Node2D" unique_id=670954425]
+
+[node name="bg" type="Node2D" parent="." unique_id=906077455]
+
+[node name="boards" type="ColorRect" parent="bg" unique_id=2096679518]
+offset_left = 38.0
+offset_top = -64.0
+offset_right = 55.0
+offset_bottom = 58.0
+color = Color(0.8819764, 0.31861982, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="bg/boards" unique_id=240895174]
+layout_mode = 0
+offset_left = -29.0
+offset_right = 17.0
+offset_bottom = 127.0
+color = Color(0.73333335, 0.08627451, 0.007843138, 1)
+
+[node name="ColorRect" type="ColorRect" parent="bg" unique_id=2066462817]
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = -54.0
+color = Color(0.5387457, 0.32712072, 0.32222795, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="bg" unique_id=1653806092]
+offset_top = 54.0
+offset_right = 64.0
+offset_bottom = 64.0
+color = Color(0.73333335, 0.08627451, 0.007843138, 1)
+
+[node name="Area2DR" type="Area2D" parent="." unique_id=564642634]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2DR" unique_id=1972471217]
+position = Vector2(61.5, -0.5)
+shape = SubResource("RectangleShape2D_upi4o")
+
+[node name="Area2DL" type="Area2D" parent="." unique_id=2022738416]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2DL" unique_id=2005005974]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_upi4o")
+
+[node name="collisions" type="Node2D" parent="." unique_id=1076018990]
+
+[node name="StaticBody2DCorners" type="StaticBody2D" parent="collisions" unique_id=1870232821]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2DCorners" unique_id=1770860452]
+position = Vector2(32, -59)
+shape = SubResource("RectangleShape2D_sdhy0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collisions/StaticBody2DCorners" unique_id=17526505]
+position = Vector2(32, 59)
+shape = SubResource("RectangleShape2D_sdhy0")
+
+[node name="StaticBody2DWall" type="StaticBody2D" parent="collisions" unique_id=95051974 groups=["entry"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2DWall" unique_id=1106631486]
+position = Vector2(31.5, -0.5)
+shape = SubResource("RectangleShape2D_ke3b4")
+
+[node name="StaticBody2DDoor" type="StaticBody2D" parent="collisions" unique_id=1756564318 groups=["entry"]]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2DDoor" unique_id=195512162]
+position = Vector2(31.5, -0.5)
+shape = SubResource("RectangleShape2D_ke3b4")
+
+[node name="TimerFixing" type="Timer" parent="." unique_id=1415451897]
+
+[connection signal="area_entered" from="Area2DR" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2DR" to="." method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="Area2DL" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2DL" to="." method="_on_area_2d_area_exited"]
+[connection signal="timeout" from="TimerFixing" to="." method="_on_timer_fixing_timeout"]
