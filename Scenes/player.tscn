@@ -79,7 +79,7 @@ _data = {
 
 [node name="player" type="CharacterBody2D" unique_id=131746110]
 modulate = Color(1, 0, 0, 1)
-scale = Vector2(5, 5)
+scale = Vector2(1.2, 1.2)
 script = ExtResource("1_tx1dd")
 
 [node name="shootController" type="Node2D" parent="." unique_id=1201497297]
@@ -89,7 +89,7 @@ script = ExtResource("2_pu2lt")
 
 [node name="idle" type="Sprite2D" parent="body" unique_id=790446648]
 texture_filter = 1
-scale = Vector2(5, 5)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("1_v0iea")
 
 [node name="attackSprites" type="Node2D" parent="body" unique_id=1097278798]
@@ -98,28 +98,28 @@ script = ExtResource("4_ukyrk")
 [node name="pistol" type="Sprite2D" parent="body/attackSprites" unique_id=1866347771]
 texture_filter = 1
 position = Vector2(15, 0)
-scale = Vector2(5, 5)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("2_vgqql")
 
 [node name="silencer" type="Sprite2D" parent="body/attackSprites" unique_id=67037322]
 visible = false
 texture_filter = 1
 position = Vector2(21, 0)
-scale = Vector2(5, 5)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("3_fkybt")
 
 [node name="machine" type="Sprite2D" parent="body/attackSprites" unique_id=1292490704]
 visible = false
 texture_filter = 1
 position = Vector2(17, 0)
-scale = Vector2(5, 5)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("4_x3wgy")
 
 [node name="knife" type="Sprite2D" parent="body" unique_id=850908685]
 visible = false
 texture_filter = 1
 position = Vector2(2, 2)
-scale = Vector2(5, 5)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("5_x3wgy")
 
 [node name="Sprite2D" type="Sprite2D" parent="body/knife" unique_id=965098458]

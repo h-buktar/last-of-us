@@ -70,7 +70,7 @@ script = ExtResource("1_n70j1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2051237969]
 texture_filter = 1
-scale = Vector2(2, 2)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("1_h3kin")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1921918538]
