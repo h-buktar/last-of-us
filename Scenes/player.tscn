@@ -15,7 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://wmu85d2uvnwt" path="res://Assets/kenney_ui-pack/Sounds/tap-b.ogg" id="9_gymyn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sdhy0"]
-size = Vector2(25.5, 32)
+size = Vector2(44.555542, 37.55555)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_upi4o"]
 size = Vector2(42, 76)
@@ -116,7 +116,6 @@ scale = Vector2(1.2, 1.2)
 texture = ExtResource("4_x3wgy")
 
 [node name="knife" type="Sprite2D" parent="body" unique_id=850908685]
-visible = false
 texture_filter = 1
 position = Vector2(2, 2)
 scale = Vector2(1.2, 1.2)
@@ -138,7 +137,8 @@ flip_h = true
 [node name="Area2D" type="Area2D" parent="body/knife" unique_id=1543307116 groups=["knife"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="body/knife/Area2D" unique_id=231500592]
-position = Vector2(26.25, -1)
+position = Vector2(35.777786, 1.7777771)
+scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_sdhy0")
 disabled = true
 
