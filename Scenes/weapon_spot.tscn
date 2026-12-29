@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://m6tkr0qnv7vh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_upi4o"]
+size = Vector2(141, 55)
+
+[node name="weaponSpot" type="Node2D" unique_id=1793499739]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1073031898]
+offset_right = 143.0
+offset_bottom = 57.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=383260791]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=978758624]
+position = Vector2(71.5, 28.5)
+shape = SubResource("RectangleShape2D_upi4o")
+
+[node name="images" type="Node2D" parent="." unique_id=290265686]
+
+[node name="pistol" type="Node2D" parent="images" unique_id=1631571881]
+
+[node name="ColorRect" type="ColorRect" parent="images/pistol" unique_id=961984297]
+offset_left = 45.0
+offset_top = 23.0
+offset_right = 57.0
+offset_bottom = 49.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="images/pistol" unique_id=766589278]
+offset_left = 45.0
+offset_top = 19.0
+offset_right = 106.0
+offset_bottom = 32.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="images/pistol" unique_id=1385946313]
+offset_left = 57.0
+offset_top = 32.0
+offset_right = 63.0
+offset_bottom = 37.0
+color = Color(0.43707034, 0.0753231, 0.20069343, 1)
