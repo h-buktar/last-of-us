@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://by4pny26sfw1d" path="res://Scenes/zombie.tscn" id="3_21xkr"]
 [ext_resource type="PackedScene" uid="uid://dd4q7h2bpa7gv" path="res://Scenes/barrier_h.tscn" id="3_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://cx8pxtwgml6oo" path="res://Scenes/door.tscn" id="4_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://m6tkr0qnv7vh" path="res://Scenes/weapon_spot.tscn" id="5_hptm8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kry3j"]
 texture = ExtResource("1_jjvhh")
@@ -1131,6 +1132,25 @@ position = Vector2(833, 1733)
 
 [node name="door" parent="gameWorld" unique_id=2003943019 instance=ExtResource("4_ynf5e")]
 position = Vector2(-384, 1087)
+
+[node name="gunsSpots" type="Node2D" parent="gameWorld" unique_id=1409006078]
+
+[node name="weaponSpot" parent="gameWorld/gunsSpots" unique_id=1793499739 instance=ExtResource("5_hptm8")]
+position = Vector2(119, 963)
+
+[node name="weaponSpot2" parent="gameWorld/gunsSpots" unique_id=352507432 instance=ExtResource("5_hptm8")]
+position = Vector2(152, -1004)
+weapon_type = "machine"
+
+[node name="weaponSpot3" parent="gameWorld/gunsSpots" unique_id=966784998 instance=ExtResource("5_hptm8")]
+position = Vector2(1767, 427)
+rotation = 1.5707964
+weapon_type = "silencer"
+
+[node name="weaponSpot4" parent="gameWorld/gunsSpots" unique_id=747995299 instance=ExtResource("5_hptm8")]
+position = Vector2(-1261, 519)
+rotation = 4.712389
+weapon_type = "silencer"
 
 [node name="player" parent="gameWorld" unique_id=131746110 instance=ExtResource("2_kry3j")]
 position = Vector2(38, 1789)
