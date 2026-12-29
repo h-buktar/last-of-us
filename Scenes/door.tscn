@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cx8pxtwgml6oo"]
 
+[ext_resource type="Script" uid="uid://dtrew0xx5a5r8" path="res://Scripts/door.gd" id="1_fahql"]
 [ext_resource type="Texture2D" uid="uid://b0donsyividmu" path="res://Assets/kenney_top-down-shooter/Tilesheet/tilesheet_complete.png" id="1_p0e35"]
 [ext_resource type="Texture2D" uid="uid://dbl8gwqtfvppb" path="res://Assets/kenney_ui-pack/PNG/Red/Default/button_rectangle_depth_border.png" id="1_w6aom"]
 
@@ -32,6 +33,7 @@ font_color = Color(0, 0, 0, 1)
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="door" type="Node2D" unique_id=670954425]
+script = ExtResource("1_fahql")
 
 [node name="bg" type="Node2D" parent="." unique_id=906077455]
 
@@ -189,3 +191,10 @@ offset_right = 300.0
 offset_bottom = 123.0
 theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_ke3b4")
+
+[connection signal="area_entered" from="Area2DR" to="." method="_on_area_2dr_area_entered"]
+[connection signal="area_exited" from="Area2DR" to="." method="_on_area_2dr_area_exited"]
+[connection signal="area_entered" from="Area2DL" to="." method="_on_area_2dl_area_entered"]
+[connection signal="area_exited" from="Area2DL" to="." method="_on_area_2dl_area_exited"]
+[connection signal="pressed" from="CanvasLayerR/NinePatchRect/ButtonBuyR" to="." method="_on_button_buy_r_pressed"]
+[connection signal="pressed" from="CanvasLayerL/NinePatchRect/ButtonBuyL" to="." method="_on_button_buy_l_pressed"]
