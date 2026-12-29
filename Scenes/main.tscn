@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dd4q7h2bpa7gv" path="res://Scenes/barrier_h.tscn" id="3_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://cx8pxtwgml6oo" path="res://Scenes/door.tscn" id="4_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://m6tkr0qnv7vh" path="res://Scenes/weapon_spot.tscn" id="5_hptm8"]
+[ext_resource type="Script" uid="uid://b7pj4ntbuoewf" path="res://Scripts/store_components.gd" id="11_d1ilt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kry3j"]
 texture = ExtResource("1_jjvhh")
@@ -1344,6 +1345,7 @@ vertical_alignment = 1
 [node name="store" type="CanvasLayer" parent="UI" unique_id=1529321247]
 
 [node name="storeComponents" type="Node2D" parent="UI/store" unique_id=1314539590]
+script = ExtResource("11_d1ilt")
 
 [node name="pistolStore" type="Node2D" parent="UI/store/storeComponents" unique_id=1832165935]
 visible = false
@@ -1598,3 +1600,10 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_gon80")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UI/gameOver/gameOverScene" unique_id=233592591]
 libraries/ = SubResource("AnimationLibrary_21xkr")
+
+[connection signal="pressed" from="UI/store/storeComponents/pistolStore/buyGunButton/ButtonBuyGun" to="UI/store/storeComponents" method="_on_button_buy_gun_pressed"]
+[connection signal="pressed" from="UI/store/storeComponents/pistolStore/buyAmmoButton/ButtonBuyAmmo" to="UI/store/storeComponents" method="_on_button_buy_ammo_pressed"]
+[connection signal="pressed" from="UI/store/storeComponents/silencerStore/buyGunButton/ButtonBuyGun" to="UI/store/storeComponents" method="_on_button_buy_gun_pressed"]
+[connection signal="pressed" from="UI/store/storeComponents/silencerStore/buyAmmoButton/ButtonBuyAmmo" to="UI/store/storeComponents" method="_on_button_buy_ammo_pressed"]
+[connection signal="pressed" from="UI/store/storeComponents/machineStore/buyGunButton/ButtonBuyGun" to="UI/store/storeComponents" method="_on_button_buy_gun_pressed"]
+[connection signal="pressed" from="UI/store/storeComponents/machineStore/buyAmmoButton/ButtonBuyAmmo" to="UI/store/storeComponents" method="_on_button_buy_ammo_pressed"]
