@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cx8pxtwgml6oo"]
 
+[ext_resource type="Texture2D" uid="uid://dbl8gwqtfvppb" path="res://Assets/kenney_ui-pack/PNG/Red/Default/button_rectangle_depth_border.png" id="1_w6aom"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_upi4o"]
 size = Vector2(61, 107)
 
@@ -8,6 +10,16 @@ size = Vector2(64, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ke3b4"]
 size = Vector2(47, 109)
+
+[sub_resource type="LabelSettings" id="LabelSettings_upi4o"]
+font_size = 70
+
+[sub_resource type="LabelSettings" id="LabelSettings_sdhy0"]
+font_size = 45
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ke3b4"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="barrierV" type="Node2D" unique_id=670954425]
 
@@ -77,10 +89,82 @@ collision_mask = 2
 position = Vector2(31.5, -0.5)
 shape = SubResource("RectangleShape2D_ke3b4")
 
-[node name="TimerFixing" type="Timer" parent="." unique_id=1415451897]
+[node name="CanvasLayerR" type="CanvasLayer" parent="." unique_id=134396379]
+visible = false
 
-[connection signal="area_entered" from="Area2DR" to="." method="_on_area_2d_area_entered"]
-[connection signal="area_exited" from="Area2DR" to="." method="_on_area_2d_area_exited"]
-[connection signal="area_entered" from="Area2DL" to="." method="_on_area_2d_area_entered"]
-[connection signal="area_exited" from="Area2DL" to="." method="_on_area_2d_area_exited"]
-[connection signal="timeout" from="TimerFixing" to="." method="_on_timer_fixing_timeout"]
+[node name="Label" type="Label" parent="CanvasLayerR" unique_id=1999307556]
+offset_right = 1152.0
+offset_bottom = 291.0
+text = "Unlock  door ?"
+label_settings = SubResource("LabelSettings_upi4o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayerR" unique_id=648908316]
+offset_left = 424.0
+offset_top = 314.0
+offset_right = 726.0
+offset_bottom = 439.0
+texture = ExtResource("1_w6aom")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="CanvasLayerR/NinePatchRect" unique_id=2007182458]
+layout_mode = 0
+offset_right = 296.0
+offset_bottom = 120.0
+text = "1000"
+label_settings = SubResource("LabelSettings_sdhy0")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_trim_flags = 128
+
+[node name="ButtonBuyR" type="Button" parent="CanvasLayerR/NinePatchRect" unique_id=1424570733]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 300.0
+offset_bottom = 123.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_ke3b4")
+
+[node name="CanvasLayerL" type="CanvasLayer" parent="." unique_id=1353478617]
+visible = false
+
+[node name="Label" type="Label" parent="CanvasLayerL" unique_id=82195872]
+offset_right = 1152.0
+offset_bottom = 291.0
+text = "Unlock  door ?"
+label_settings = SubResource("LabelSettings_upi4o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayerL" unique_id=436499743]
+offset_left = 424.0
+offset_top = 314.0
+offset_right = 726.0
+offset_bottom = 439.0
+texture = ExtResource("1_w6aom")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="CanvasLayerL/NinePatchRect" unique_id=307335117]
+layout_mode = 0
+offset_right = 296.0
+offset_bottom = 120.0
+text = "1000"
+label_settings = SubResource("LabelSettings_sdhy0")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_trim_flags = 128
+
+[node name="ButtonBuyL" type="Button" parent="CanvasLayerL/NinePatchRect" unique_id=1869537474]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 300.0
+offset_bottom = 123.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_ke3b4")
