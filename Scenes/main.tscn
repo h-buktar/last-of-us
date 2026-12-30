@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://qlpkifd3lr8w" path="res://Scenes/barrier_v.tscn" id="2_344ge"]
 [ext_resource type="Texture2D" uid="uid://xgq0dpctaloi" path="res://Assets/kenney_top-down-shooter/PNG/Zombie 1/zoimbie1_hold.png" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://dy6057efp8lf3" path="res://Scenes/player.tscn" id="2_kry3j"]
-[ext_resource type="PackedScene" uid="uid://by4pny26sfw1d" path="res://Scenes/zombie.tscn" id="3_21xkr"]
 [ext_resource type="PackedScene" uid="uid://dd4q7h2bpa7gv" path="res://Scenes/barrier_h.tscn" id="3_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://cx8pxtwgml6oo" path="res://Scenes/door.tscn" id="4_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://m6tkr0qnv7vh" path="res://Scenes/weapon_spot.tscn" id="5_hptm8"]
@@ -1134,8 +1133,27 @@ position = Vector2(-960, 897)
 [node name="barrierV2" parent="gameWorld/barriers" unique_id=66031374 instance=ExtResource("2_344ge")]
 position = Vector2(833, 1733)
 
-[node name="door" parent="gameWorld" unique_id=2003943019 instance=ExtResource("4_ynf5e")]
-position = Vector2(-384, 1087)
+[node name="doors" type="Node2D" parent="gameWorld" unique_id=897879200]
+
+[node name="door" parent="gameWorld/doors" unique_id=2122576177 instance=ExtResource("4_ynf5e")]
+position = Vector2(-384, 1089)
+left_of_door = "left"
+right_of_door = "bottom"
+
+[node name="door2" parent="gameWorld/doors" unique_id=102864706 instance=ExtResource("4_ynf5e")]
+position = Vector2(833, 1088)
+left_of_door = "bottom"
+right_of_door = "right"
+
+[node name="door3" parent="gameWorld/doors" unique_id=1333579539 instance=ExtResource("4_ynf5e")]
+position = Vector2(1088, -320)
+left_of_door = "top"
+right_of_door = "right"
+
+[node name="door4" parent="gameWorld/doors" unique_id=252043502 instance=ExtResource("4_ynf5e")]
+position = Vector2(-641, -320)
+left_of_door = "left"
+right_of_door = "top"
 
 [node name="gunsSpots" type="Node2D" parent="gameWorld" unique_id=1409006078]
 
@@ -1156,14 +1174,62 @@ position = Vector2(-1261, 519)
 rotation = 4.712389
 weapon_type = "silencer"
 
+[node name="spawnerNode" type="Node2D" parent="gameWorld" unique_id=1381848198]
+
+[node name="zombiePoints" type="Node2D" parent="gameWorld/spawnerNode" unique_id=856070688]
+
+[node name="bottom" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints" unique_id=2135169765]
+
+[node name="point" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/bottom" unique_id=1195571401 groups=["zomPoint"]]
+position = Vector2(-203, 836)
+
+[node name="point2" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/bottom" unique_id=1599012507 groups=["zomPoint"]]
+position = Vector2(702, 831)
+
+[node name="point3" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/bottom" unique_id=369515673 groups=["zomPoint"]]
+position = Vector2(934, 1729)
+
+[node name="point4" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/bottom" unique_id=645140821 groups=["zomPoint"]]
+position = Vector2(-427, 1728)
+
+[node name="left" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints" unique_id=1090268974]
+
+[node name="point5" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/left" unique_id=993066634]
+position = Vector2(-1013, 903)
+
+[node name="point6" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/left" unique_id=2138555027]
+position = Vector2(-1436, -265)
+
+[node name="point7" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/left" unique_id=1057275383]
+position = Vector2(-504, 125)
+
+[node name="right" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints" unique_id=1099308279]
+
+[node name="point8" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/right" unique_id=1062942924]
+position = Vector2(1544, 897)
+
+[node name="point9" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/right" unique_id=901590245]
+position = Vector2(1950, -264)
+
+[node name="point10" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/right" unique_id=2082440770]
+position = Vector2(1009, 130)
+
+[node name="top" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints" unique_id=760557575]
+
+[node name="point11" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/top" unique_id=432264036]
+position = Vector2(574, 358)
+
+[node name="point12" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/top" unique_id=1529850802]
+position = Vector2(-63, 359)
+
+[node name="point13" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/top" unique_id=1758519068]
+position = Vector2(-393, -1156)
+
+[node name="point14" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/top" unique_id=164598196]
+position = Vector2(891, -1179)
+
 [node name="player" parent="gameWorld" unique_id=131746110 instance=ExtResource("2_kry3j")]
 position = Vector2(38, 1789)
-
-[node name="zombie" parent="gameWorld" unique_id=304040116 instance=ExtResource("3_21xkr")]
-position = Vector2(-198, 784)
-
-[node name="zombie2" parent="gameWorld" unique_id=402204176 instance=ExtResource("3_21xkr")]
-position = Vector2(-511, 1746)
 
 [node name="UI" type="Node2D" parent="." unique_id=535266734]
 script = ExtResource("8_jkdf5")
@@ -1230,6 +1296,7 @@ theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_upi4o")
 
 [node name="inGame" type="CanvasLayer" parent="UI" unique_id=1269959645]
+visible = false
 
 [node name="gameScreen" type="Node2D" parent="UI/inGame" unique_id=455890771]
 script = ExtResource("11_6iyac")
@@ -1347,6 +1414,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="store" type="CanvasLayer" parent="UI" unique_id=1529321247]
+visible = false
 
 [node name="storeComponents" type="Node2D" parent="UI/store" unique_id=1314539590]
 script = ExtResource("11_d1ilt")
@@ -1553,6 +1621,7 @@ theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_gon80")
 
 [node name="gameOver" type="CanvasLayer" parent="UI" unique_id=876406136]
+visible = false
 
 [node name="gameOverScene" type="Node2D" parent="UI/gameOver" unique_id=1709671219]
 script = ExtResource("13_fdnlq")
