@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://m6tkr0qnv7vh" path="res://Scenes/weapon_spot.tscn" id="5_hptm8"]
 [ext_resource type="Script" uid="uid://c7uh8woivbejp" path="res://Scripts/game_screen.gd" id="11_6iyac"]
 [ext_resource type="Script" uid="uid://b7pj4ntbuoewf" path="res://Scripts/store_components.gd" id="11_d1ilt"]
+[ext_resource type="Script" uid="uid://becjlqxhbua7q" path="res://Scripts/game_over_scene.gd" id="13_fdnlq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kry3j"]
 texture = ExtResource("1_jjvhh")
@@ -1553,6 +1554,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_gon80")
 [node name="gameOver" type="CanvasLayer" parent="UI" unique_id=876406136]
 
 [node name="gameOverScene" type="Node2D" parent="UI/gameOver" unique_id=1709671219]
+script = ExtResource("13_fdnlq")
 
 [node name="Panel" type="Panel" parent="UI/gameOver/gameOverScene" unique_id=1655850560]
 visible = false
