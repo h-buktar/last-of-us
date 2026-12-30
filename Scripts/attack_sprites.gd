@@ -12,7 +12,7 @@ func _process(delta):
 	elif Global.current_items[Global.current_slot][0] == "machine":
 		$pistol.visible = false
 		$silencer.visible = false
-		$machine.visibel = true
+		$machine.visible = true
 		
 	update_weapon_in_use()
 	

@@ -46,7 +46,7 @@ func _on_button_buy_gun_pressed() -> void:
 
 func _on_button_buy_ammo_pressed() -> void:
 	if Global.current_items[0][0] == Global.STORE_OPENED:
-		if Global.Money >= 1000:
+		if Global.MONEY >= 1000:
 			Global.current_items[Global.current_slot][3] = Global.current_items[Global.current_slot][4]
 			Global.MONEY -= 1000
 			close_store()
