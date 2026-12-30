@@ -20,7 +20,7 @@ func _process(delta):
 
 
 func close_store():
-	Global.STORE_OPENED == ""
+	Global.STORE_OPENED = ""
 
 
 func _on_button_buy_gun_pressed() -> void:

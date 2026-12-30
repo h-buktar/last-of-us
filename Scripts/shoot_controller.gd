@@ -26,7 +26,7 @@ func process_controller(delta: float) -> void:
 	
 	handle_shooting()
 	handle_knife_attack()
-	handle_reload_interrupt()
+	
 
 
 
@@ -46,7 +46,7 @@ func handle_reload_interrupt() -> void:
 		can_fire = true
 
 func handle_shooting() -> void:
-	if Global.STORE_OPENED != null:
+	if Global.STORE_OPENED != "":
 		return
 	if ignore_next_shot_press and Input.is_action_pressed("left_click"):
 		ignore_next_shot_press = false

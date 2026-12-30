@@ -6,7 +6,7 @@ func _process(delta):
 	if weapon_type == "pistol":
 		$images/pistol.visible = true
 		$images/silencer.visible = false
-		$images/silencer.visible = false
+		$images/machine.visible = false
 	elif weapon_type == "silencer":
 		$images/pistol.visible = false
 		$images/silencer.visible = true
