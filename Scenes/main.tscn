@@ -1606,9 +1606,12 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_gon80")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UI/gameOver/gameOverScene" unique_id=233592591]
 libraries/ = SubResource("AnimationLibrary_21xkr")
 
+[connection signal="pressed" from="UI/menu/buttonPlay/ButtonPLAY" to="UI" method="_on_button_play_pressed"]
+[connection signal="pressed" from="UI/inGame/gameScreen/buttonQuit/ButtonMenu" to="UI" method="_on_button_menu_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/pistolStore/buyGunButton/ButtonBuyGun" to="UI/store/storeComponents" method="_on_button_buy_gun_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/pistolStore/buyAmmoButton/ButtonBuyAmmo" to="UI/store/storeComponents" method="_on_button_buy_ammo_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/silencerStore/buyGunButton/ButtonBuyGun" to="UI/store/storeComponents" method="_on_button_buy_gun_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/silencerStore/buyAmmoButton/ButtonBuyAmmo" to="UI/store/storeComponents" method="_on_button_buy_ammo_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/machineStore/buyGunButton/ButtonBuyGun" to="UI/store/storeComponents" method="_on_button_buy_gun_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/machineStore/buyAmmoButton/ButtonBuyAmmo" to="UI/store/storeComponents" method="_on_button_buy_ammo_pressed"]
+[connection signal="pressed" from="UI/gameOver/gameOverScene/menuButton/ButtonMenu" to="UI" method="_on_button_menu_pressed"]
