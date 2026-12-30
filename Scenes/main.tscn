@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dd4q7h2bpa7gv" path="res://Scenes/barrier_h.tscn" id="3_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://cx8pxtwgml6oo" path="res://Scenes/door.tscn" id="4_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://m6tkr0qnv7vh" path="res://Scenes/weapon_spot.tscn" id="5_hptm8"]
+[ext_resource type="Script" uid="uid://c7uh8woivbejp" path="res://Scripts/game_screen.gd" id="11_6iyac"]
 [ext_resource type="Script" uid="uid://b7pj4ntbuoewf" path="res://Scripts/store_components.gd" id="11_d1ilt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kry3j"]
@@ -1229,6 +1230,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_upi4o")
 visible = false
 
 [node name="gameScreen" type="Node2D" parent="UI/inGame" unique_id=455890771]
+script = ExtResource("11_6iyac")
 
 [node name="healthBar" type="ProgressBar" parent="UI/inGame/gameScreen" unique_id=1478261228]
 offset_left = 9.0
