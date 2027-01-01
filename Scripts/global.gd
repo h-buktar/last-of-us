@@ -48,7 +48,7 @@ func reset_game_value():
 	GAME_OVER = false
 	MONEY = 500
 	PLAYER_HEALTH = 90.0
-	STORE_OPENED = null
+	STORE_OPENED = ""
 	current_slot = 0
 	RELOADING = false
 	unlocked_areas = ["bottom"]

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dd4q7h2bpa7gv" path="res://Scenes/barrier_h.tscn" id="3_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://cx8pxtwgml6oo" path="res://Scenes/door.tscn" id="4_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://m6tkr0qnv7vh" path="res://Scenes/weapon_spot.tscn" id="5_hptm8"]
+[ext_resource type="Script" uid="uid://diemsht4ep4tn" path="res://Scripts/spawner_node.gd" id="6_jkdf5"]
 [ext_resource type="Script" uid="uid://c8anlvtfnkwrw" path="res://Scripts/ui.gd" id="8_jkdf5"]
 [ext_resource type="Script" uid="uid://c7uh8woivbejp" path="res://Scripts/game_screen.gd" id="11_6iyac"]
 [ext_resource type="Script" uid="uid://b7pj4ntbuoewf" path="res://Scripts/store_components.gd" id="11_d1ilt"]
@@ -1175,6 +1176,7 @@ rotation = 4.712389
 weapon_type = "silencer"
 
 [node name="spawnerNode" type="Node2D" parent="gameWorld" unique_id=1381848198]
+script = ExtResource("6_jkdf5")
 
 [node name="zombiePoints" type="Node2D" parent="gameWorld/spawnerNode" unique_id=856070688]
 
@@ -1227,6 +1229,8 @@ position = Vector2(-393, -1156)
 
 [node name="point14" type="Node2D" parent="gameWorld/spawnerNode/zombiePoints/top" unique_id=164598196]
 position = Vector2(891, -1179)
+
+[node name="TimerSpawn" type="Timer" parent="gameWorld/spawnerNode" unique_id=1059642665]
 
 [node name="player" parent="gameWorld" unique_id=131746110 instance=ExtResource("2_kry3j")]
 position = Vector2(38, 1789)
@@ -1675,6 +1679,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_gon80")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UI/gameOver/gameOverScene" unique_id=233592591]
 libraries/ = SubResource("AnimationLibrary_21xkr")
 
+[connection signal="timeout" from="gameWorld/spawnerNode/TimerSpawn" to="gameWorld/spawnerNode" method="_on_timer_spawn_timeout"]
 [connection signal="pressed" from="UI/menu/buttonPlay/ButtonPLAY" to="UI" method="_on_button_play_pressed"]
 [connection signal="pressed" from="UI/inGame/gameScreen/buttonQuit/ButtonMenu" to="UI" method="_on_button_menu_pressed"]
 [connection signal="pressed" from="UI/store/storeComponents/pistolStore/buyGunButton/ButtonBuyGun" to="UI/store/storeComponents" method="_on_button_buy_gun_pressed"]
