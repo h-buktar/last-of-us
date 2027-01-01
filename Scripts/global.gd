@@ -8,7 +8,7 @@ var SHOT_DELAY = 0.3
 
 var GAME_ON = false
 var GAME_OVER = false
-var MONEY = 500
+var MONEY = 500000
 var PLAYER_HEALTH = 90.0
 var STORE_OPENED = ""
 
@@ -16,6 +16,7 @@ var RELOADING = false
 
 var current_items = [
 	["pistol", 12, 12, 120, 120],
+	["", 0, 0, 0, 0],
 	["", 0, 0, 0, 0]
 ]
 
@@ -57,7 +58,8 @@ func reset_game_value():
 	dead_zoms = 0
 	current_items = [
 		["pistol", 12, 12, 120, 120],
-		["",0, 0, 0, 0]
+		["", 0, 0, 0, 0],
+		["", 0, 0, 0, 0]
 ]
 
 

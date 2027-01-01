@@ -17,9 +17,9 @@ func _process(delta):
 	update_weapon_in_use()
 	
 func update_weapon_in_use():
-	if Input.is_key_pressed(KEY_1) and Global.current_items[0][0] != "":
+	if Input.is_action_just_pressed("weapon_1"):
 		Global.current_slot = 0 
-	if Input.is_key_pressed(KEY_2) and Global.current_items[1][0] != "":
+	if Input.is_action_just_pressed("weapon_2"):
 		Global.current_slot = 1
-	if Input.is_key_pressed(KEY_3) and Global.current_items[2][0] != "":
+	if Input.is_action_just_pressed("weapon_3") :
 		Global.current_slot = 2
