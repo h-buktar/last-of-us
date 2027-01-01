@@ -6,7 +6,7 @@ enum WaveState {
 	SPAWNING_WAVE
 }
 
-const BASE_ZOMBIES = 5
+const BASE_ZOMBIES = 30
 const WAVE_INCREMENT = 5
 
 const BASE_SPAWN_RATE = 2.0
