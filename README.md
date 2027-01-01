@@ -22,6 +22,7 @@ I made this using Godot 4.7.2
 4] If u buy any gun click 2 for changing the existing gun to the gun u byied and to return again to pistol click 1
 
 # ScreenShot while playing the game
+<img width="1152" height="643" alt="last of us inside the game pic" src="https://github.com/user-attachments/assets/d3ab37fd-ccd0-4c22-b49f-b55099dd93dd" />
 
 # Demo Link to test my game
 https://h-buktar.itch.io/last-of-us
