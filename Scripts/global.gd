@@ -8,7 +8,7 @@ var SHOT_DELAY = 0.3
 
 var GAME_ON = false
 var GAME_OVER = false
-var MONEY = 20000
+var MONEY = 500
 var PLAYER_HEALTH = 90.0
 var STORE_OPENED = ""
 
