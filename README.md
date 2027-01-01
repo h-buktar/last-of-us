@@ -9,6 +9,7 @@ so for extra space to move around like to unlock the door u have to earn 1000 do
 each guns cost 1000 dollar by unlocking level u will find new gun .actually their are three guns in the game 1] pistol 2] silencer and 3] machine gun 
  ill suggest to buy machine gun it will kill more zombies after buying machine gun u have to click.  no. 2 so ucan change the gun and to get return on pistol press 2
  want to know more about the game so play it lets see how many waves u can survive.. i tried its wave 6 beat my score
+ and also remember with increase of waves it gets hart to kill zombie like in wave 1 the zombies get kill in 1 bullet only but with increase in wave it changes
 
 # Technologies used
 I made this using Godot 4.7.2 
