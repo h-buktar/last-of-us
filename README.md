@@ -28,3 +28,12 @@ I made this using Godot 4.7.2
 https://h-buktar.itch.io/last-of-us
 # My Github link 
 https://github.com/h-buktar/last-of-us
+
+# Difference between the tutorial and mine
+Thank you for the feedback, and fair catch. You're right that the base started from that tutorial, and I should have credited it on the page. I'm adding that now. Sorry about it.
+
+Some context: this is my third project. My first two were small platformer games and I felt stuck there, so I set this one up to push myself. The thing I really wanted to learn was enemy AI — enemies that think, look for you and pick how to come at you. That was the whole point for me.
+
+I used the tutorial to  get a setback for my game dev .. or else I can create my own separate platforemr ..  butni wanted some new .. now i have that knowledge to  code for navigation and all that stuff. my motive was not really coping If I wanted to do that i would have take any easy game to make
+
+I know it's easy to say, so I'm happy to share the repo or walk you through any file. If anything still looks too close, tell me and I'll fix it. Thanks again for looking at it properly
